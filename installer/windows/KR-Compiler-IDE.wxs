@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="KR Compiler IDE"
+      Manufacturer="Ralf Krümmel"
+      Version="$(var.ProductVersion)"
+      Language="1031"
+      UpgradeCode="{A6F7CC84-606A-49E8-ABC4-F1D45C744F73}"
+      Scope="perMachine"
+      InstallerVersion="500">
+
+    <SummaryInformation
+        Description="KR Compiler IDE – Multi-Language-Entwicklungsumgebung für C++20, Rust, Go und Python"
+        Keywords="KR, Compiler, IDE, C++, Rust, Go, Python" />
+
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version der KR Compiler IDE ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="KR Compiler IDE" />
+    </StandardDirectory>
+
+    <Files Directory="INSTALLFOLDER" Include="!(bindpath.Source)\**">
+      <!-- The archive is a release download, not part of the installed payload. -->
+      <Exclude Files="!(bindpath.Source)\KR-Compiler-Windows-x64-v4.3.2.zip" />
+      <!-- Build output belongs to the current user and is created on first launch. -->
+      <Exclude Files="!(bindpath.Source)\KR_BUILD\**" />
+    </Files>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="KR Compiler IDE" />
+    </StandardDirectory>
+
+    <Component Directory="ApplicationProgramsFolder">
+      <Shortcut
+          Id="StartKRCompilerIDE"
+          Name="KR Compiler IDE"
+          Description="KR Compiler IDE starten"
+          Target="[INSTALLFOLDER]Start-KR-IDE.bat"
+          WorkingDirectory="INSTALLFOLDER" />
+      <Shortcut
+          Id="StartKRCompilerIDEConsole"
+          Name="KR Compiler IDE (Konsole)"
+          Description="KR Compiler IDE mit Diagnoseausgaben starten"
+          Target="[INSTALLFOLDER]Start-KR-IDE-Console.bat"
+          WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue
+          Root="HKLM"
+          Key="Software\KR Compiler IDE"
+          Name="Installed"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>
